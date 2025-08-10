@@ -1,3 +1,4 @@
+'use client'
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -6,15 +7,16 @@ import {
   Target,
   Users,
 } from 'lucide-react'
-import React from 'react'
+import { type ComponentType, type SVGProps } from 'react'
 
-// A single, reusable KPI Card component
+import { useCountUp } from '@/hooks'
+
 type KpiCardProps = {
   title: string
   metric: string
   change: string
   changeType: 'positive' | 'negative'
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>
+  icon: ComponentType<SVGProps<SVGSVGElement>>
 }
 
 const KpiCard = ({
@@ -27,6 +29,8 @@ const KpiCard = ({
   const isPositive = changeType === 'positive'
   const trendColor = isPositive ? 'text-green-500' : 'text-red-500'
   const TrendIcon = isPositive ? ArrowUpRight : ArrowDownRight
+  const value = useCountUp(parseFloat(change))
+  const metricValue = useCountUp(parseFloat(metric.replace(/[^0-9.-]+/g, '')))
 
   return (
     <div>
@@ -39,12 +43,12 @@ const KpiCard = ({
       </div>
 
       {/* Main Metric */}
-      <h2 className="text-4xl font-bold text-white mb-2">{metric}</h2>
+      <h2 className="text-4xl font-bold text-white mb-2">{metricValue}</h2>
 
       {/* Trend Information */}
       <div className="flex items-center space-x-1 text-sm">
         <TrendIcon className={`h-4 w-4 ${trendColor}`} />
-        <span className={trendColor}>{change}</span>
+        <span className={trendColor}>{value}</span>
         <span className="text-slate-500">vs last month</span>
       </div>
     </div>
@@ -63,7 +67,7 @@ const CircularProgress = ({
   strokeWidth = 10,
 }: CircularProgressProps) => {
   const radius = (size - strokeWidth) / 2
-  const circumference = 2 * Math.PI * radius
+  const circumference = useCountUp(2 * Math.PI * radius)
   const offset = circumference - (percentage / 100) * circumference
 
   return (
@@ -105,7 +109,7 @@ type KpiData = {
   metric: string
   change: string
   changeType: 'positive' | 'negative'
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>
+  icon: ComponentType<SVGProps<SVGSVGElement>>
 }
 
 // Main App component to display a dashboard of KPI cards

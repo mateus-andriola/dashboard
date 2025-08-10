@@ -1,0 +1,75 @@
+'use client'
+
+import { useState } from 'react'
+
+import { useVerifyProfileContext } from '@/hooks/use-verify-profile'
+
+const defaultMessages: Message[] = [
+  { sender: 'Alice', text: 'Hi there!' },
+  { sender: 'Bob', text: 'How are you?' },
+  { sender: 'Charlie', text: 'What’s up?' },
+  { sender: 'Diana', text: 'Are you free tomorrow?' },
+  { sender: 'Eve', text: 'Let’s catch up soon.' },
+]
+
+function MessageContent({ sender, text }: Message) {
+  const { users, setSelectedUser } = useVerifyProfileContext()
+
+  const handleClick = () => {
+    setSelectedUser(users.find((user) => user.name === sender) || null)
+  }
+
+  return (
+    <p className="mb-2">
+      <strong onClick={handleClick} className="hover:cursor-pointer">
+        {sender}:
+      </strong>
+      &nbsp;
+      {text}
+    </p>
+  )
+}
+
+export function ChatSection() {
+  const { selectedUser } = useVerifyProfileContext()
+  const [messages, setMessages] = useState(defaultMessages)
+  const [messageInput, setMessageInput] = useState('')
+
+  const sendMessage = () => {
+    if (selectedUser && messageInput.trim()) {
+      setMessages((prev) => [
+        ...prev,
+        { sender: selectedUser.name, text: messageInput.trim() },
+      ])
+      setMessageInput('')
+    }
+  }
+
+  return (
+    <div className="p-4 space-y-4">
+      <div className="w-full">
+        <div className="border border-gray-300 rounded p-4 h-64 overflow-y-scroll bg-white">
+          {messages.map((msg, index) => (
+            <MessageContent key={index} sender={msg.sender} text={msg.text} />
+          ))}
+        </div>
+        <div className="mt-4 flex space-x-2">
+          <input
+            type="text"
+            value={messageInput}
+            onChange={(e) => setMessageInput(e.target.value)}
+            placeholder="Type a message"
+            className="flex-1 px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-300"
+          />
+          <button
+            onClick={sendMessage}
+            className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+            disabled={!selectedUser}
+          >
+            Send
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}

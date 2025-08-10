@@ -55,9 +55,9 @@ export function Activity() {
   const isDataAvailable = data.datasets[0].data.length > 0
 
   return (
-    <div className="flex flex-col items-center justify-center h-full">
+    <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg transition-transform transform">
       <div className="w-full max-w-4xl mt-8">
-        <h2 className="text-xl font-semibold mb-4">Sales per Day</h2>
+        <h2 className="text-xl font-semibold text-white mb-4">Sales per Day</h2>
         {isDataAvailable ? (
           <Line data={data} options={options} />
         ) : (

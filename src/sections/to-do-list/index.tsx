@@ -45,7 +45,7 @@ export function ToDoList() {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center h-full">
+    <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg transition-transform transform">
       <div className="w-full max-w-2xl">
         <div className="flex items-center mb-4">
           <input
@@ -53,14 +53,14 @@ export function ToDoList() {
             value={newTask}
             onChange={(e) => setNewTask(e.target.value)}
             placeholder="Add a new task..."
-            className="flex-1 border border-gray-300 rounded px-4 py-2 mr-2"
+            className="flex-1 border border-slate-600 bg-slate-700 text-white rounded px-4 py-2 mr-2"
           />
           <select
             value={filter}
             onChange={(e) =>
               setFilter(e.target.value as 'all' | 'completed' | 'pending')
             }
-            className="border border-gray-300 rounded px-4 py-2 mr-2"
+            className="border border-slate-600 bg-slate-700 text-white rounded px-4 py-2 mr-2"
           >
             <option value="all">All</option>
             <option value="completed">Completed</option>
@@ -77,7 +77,7 @@ export function ToDoList() {
           {filteredTasks.map((task) => (
             <li
               key={task.id}
-              className="flex items-center justify-between bg-gray-100 p-4 rounded"
+              className="flex items-center justify-between bg-slate-700 p-4 rounded-lg"
             >
               <div className="flex items-center">
                 <input
@@ -89,8 +89,8 @@ export function ToDoList() {
                 <span
                   className={`${
                     task.completed
-                      ? 'line-through text-gray-500'
-                      : 'text-gray-900'
+                      ? 'line-through text-slate-400'
+                      : 'text-white'
                   }`}
                 >
                   {task.text}
@@ -98,7 +98,7 @@ export function ToDoList() {
               </div>
               <button
                 onClick={() => handleRemoveTask(task.id)}
-                className="text-red-600"
+                className="text-red-500"
               >
                 Remove
               </button>

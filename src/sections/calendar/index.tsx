@@ -25,9 +25,11 @@ export function Calendar() {
   const upcomingEvents = events.filter((event) => event.date >= today)
 
   return (
-    <div className="flex flex-col items-center justify-center h-full">
-      <div className="w-full max-w-2xl">
-        <h2 className="text-xl font-semibold mb-4">Upcoming Events</h2>
+    <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg transition-transform transform">
+      <div className="w-full">
+        <h2 className="text-xl font-semibold text-white mb-4">
+          Upcoming Events
+        </h2>
         <div className="grid grid-cols-7 gap-2 mb-4">
           {daysInMonth.map((day) => {
             const hasEvent = events.some((event) => isSameDay(event.date, day))
@@ -35,7 +37,9 @@ export function Calendar() {
               <div
                 key={day.toISOString()}
                 className={`p-2 text-center rounded ${
-                  hasEvent ? 'bg-indigo-200' : 'bg-gray-100'
+                  hasEvent
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-slate-700 text-slate-300'
                 }`}
               >
                 {format(day, 'd')}
@@ -47,10 +51,12 @@ export function Calendar() {
           {upcomingEvents.map((event) => (
             <li
               key={event.id}
-              className="flex items-center justify-between bg-gray-100 p-4 rounded"
+              className="flex items-center justify-between bg-slate-700 p-4 rounded border border-slate-600"
             >
-              <span>{format(event.date, 'MMM d, yyyy')}</span>
-              <span className="font-semibold">{event.title}</span>
+              <span className="text-slate-300">
+                {format(event.date, 'MMM d, yyyy')}
+              </span>
+              <span className="font-semibold text-blue-500">{event.title}</span>
             </li>
           ))}
         </ul>

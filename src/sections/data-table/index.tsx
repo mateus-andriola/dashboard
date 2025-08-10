@@ -42,32 +42,32 @@ export function DataTable() {
   }
 
   return (
-    <div className="p-4 bg-white shadow rounded">
-      <h2 className="text-lg font-bold mb-4">Data Table</h2>
+    <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg transition-transform transform">
+      <h2 className="text-lg font-bold text-white mb-4">Data Table</h2>
       <input
         type="text"
         placeholder="Search..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className="mb-4 p-2 border rounded w-full"
+        className="mb-4 p-2 border border-slate-600 rounded w-full bg-slate-700 text-white"
       />
-      <table className="w-full border-collapse border border-gray-200">
+      <table className="w-full border-collapse border border-slate-700">
         <thead>
           <tr>
             <th
-              className="border border-gray-200 p-2 cursor-pointer"
+              className="border border-slate-600 p-2 cursor-pointer text-white"
               onClick={() => handleSort('name')}
             >
               Name
             </th>
             <th
-              className="border border-gray-200 p-2 cursor-pointer"
+              className="border border-slate-600 p-2 cursor-pointer text-white"
               onClick={() => handleSort('email')}
             >
               Email
             </th>
             <th
-              className="border border-gray-200 p-2 cursor-pointer"
+              className="border border-slate-600 p-2 cursor-pointer text-white"
               onClick={() => handleSort('date')}
             >
               Date
@@ -76,10 +76,16 @@ export function DataTable() {
         </thead>
         <tbody>
           {filteredData.map((item) => (
-            <tr key={item.id}>
-              <td className="border border-gray-200 p-2">{item.name}</td>
-              <td className="border border-gray-200 p-2">{item.email}</td>
-              <td className="border border-gray-200 p-2">{item.date}</td>
+            <tr key={item.id} className="hover:bg-slate-700">
+              <td className="border border-slate-600 p-2 text-slate-300">
+                {item.name}
+              </td>
+              <td className="border border-slate-600 p-2 text-slate-300">
+                {item.email}
+              </td>
+              <td className="border border-slate-600 p-2 text-slate-300">
+                {item.date}
+              </td>
             </tr>
           ))}
         </tbody>

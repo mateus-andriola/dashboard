@@ -139,7 +139,7 @@ export function KPISection() {
   ]
 
   return (
-    <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg transition-transform transform hover:scale-[1.01]">
+    <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg transition-transform transform">
       <div className="grid grid-cols-2 gap-6">
         {kpiData.map((kpi, index) => (
           <KpiCard

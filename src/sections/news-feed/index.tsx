@@ -35,14 +35,16 @@ export function NewsFeed() {
   ])
 
   return (
-    <div className="flex flex-col items-center justify-center h-full">
+    <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg transition-transform transform">
       <div className="w-full max-w-2xl">
-        <h2 className="text-xl font-semibold mb-4">Recent Updates</h2>
+        <h2 className="text-xl font-semibold text-white mb-4">
+          Recent Updates
+        </h2>
         <ul className="space-y-4">
           {news.map((item) => (
             <li
               key={item.id}
-              className="flex items-start bg-gray-100 p-4 rounded shadow"
+              className="flex items-start bg-slate-700 p-4 rounded-lg shadow"
             >
               <img
                 src={item.avatar}
@@ -50,9 +52,9 @@ export function NewsFeed() {
                 className="w-10 h-10 rounded-full mr-4"
               />
               <div>
-                <h3 className="font-bold text-gray-900">{item.title}</h3>
-                <p className="text-gray-700">{item.description}</p>
-                <span className="text-sm text-gray-500">{item.timestamp}</span>
+                <h3 className="font-bold text-white">{item.title}</h3>
+                <p className="text-slate-300">{item.description}</p>
+                <span className="text-sm text-slate-500">{item.timestamp}</span>
               </div>
             </li>
           ))}

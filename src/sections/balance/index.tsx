@@ -21,32 +21,27 @@ export function BalanceSection() {
   const spendingPercentage = (totalExpenses / totalIncome) * 100
 
   return (
-    <div
-      style={{ padding: '20px', border: '1px solid #ddd', borderRadius: '8px' }}
-    >
-      <h3>Financial Balance</h3>
-      <Pie
-        data={data}
-        style={{ maxHeight: '200px', maxWidth: '200px', margin: '0 auto' }}
-      />
-      <div style={{ marginTop: '20px' }}>
-        <p>Spending Distribution:</p>
-        <div
-          style={{
-            background: '#ddd',
-            borderRadius: '4px',
-            overflow: 'hidden',
-          }}
-        >
-          <div
-            style={{
-              width: `${spendingPercentage}%`,
-              background: '#f44336',
-              height: '10px',
-            }}
-          ></div>
+    <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg transition-transform transform">
+      <div className="w-full">
+        <h2 className="text-xl font-semibold text-white mb-4">
+          Financial Balance
+        </h2>
+        <Pie
+          data={data}
+          style={{ maxHeight: '200px', maxWidth: '200px', margin: '0 auto' }}
+        />
+        <div className="mt-4">
+          <p className="text-slate-300">Spending Distribution:</p>
+          <div className="bg-slate-700 rounded overflow-hidden">
+            <div
+              style={{ width: `${spendingPercentage}%` }}
+              className="bg-red-500 h-2"
+            ></div>
+          </div>
+          <p className="mt-2 text-slate-300">
+            {spendingPercentage.toFixed(2)}% of income spent
+          </p>
         </div>
-        <p>{spendingPercentage.toFixed(2)}% of income spent</p>
       </div>
     </div>
   )

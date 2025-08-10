@@ -1,14 +1,19 @@
 'use client'
+import { useCountUp } from '@/hooks'
 import { useVerifyProfileContext } from '@/hooks/use-verify-profile'
 
 export function UserList() {
   const { users } = useVerifyProfileContext()
 
+  const usersCount = useCountUp(users.length)
+
+  const showingUsers = users.slice(0, Math.floor(usersCount))
+
   return (
     <section className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg transition-transform transform">
       <h2 className="text-xl font-bold text-white mb-4">User List</h2>
-      <ul className="space-y-4">
-        {users.map((user) => (
+      <ul className="space-y-4 max-h-64 overflow-y-auto">
+        {showingUsers.map((user) => (
           <li
             key={user.id}
             className="flex items-center bg-slate-700 p-4 rounded-lg"

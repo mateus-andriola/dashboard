@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { type Dispatch, type SetStateAction, useEffect, useState } from 'react'
 
 import { useVerifyProfileContext } from '@/hooks/use-verify-profile'
 
@@ -33,9 +33,38 @@ function MessageContent({ sender, text }: Message) {
   )
 }
 
+const randomMessage = (
+  users: User[],
+  setMessages: Dispatch<SetStateAction<Message[]>>,
+) => {
+  const randomUser = users[Math.floor(Math.random() * users.length)]
+  const randomText = `Random message from ${randomUser.name}`
+  setMessages((prev) => [
+    ...prev,
+    { sender: randomUser.name, text: randomText },
+  ])
+}
+
+function useRandomMessages() {
+  const [messages, setMessages] = useState<Message[]>(defaultMessages)
+  const { users } = useVerifyProfileContext()
+
+  useEffect(() => {
+    if (messages.length < 50) {
+      const interval = setInterval(() => {
+        randomMessage(users, setMessages)
+      }, 700)
+
+      return () => clearInterval(interval)
+    }
+  }, [messages])
+
+  return { messages, setMessages }
+}
+
 export function ChatSection() {
   const { selectedUser } = useVerifyProfileContext()
-  const [messages, setMessages] = useState(defaultMessages)
+  const { messages, setMessages } = useRandomMessages()
   const [messageInput, setMessageInput] = useState('')
 
   const sendMessage = () => {
@@ -52,7 +81,7 @@ export function ChatSection() {
     <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg transition-transform transform">
       <div className="w-full">
         <h2 className="text-xl font-semibold text-white mb-4">Chat</h2>
-        <div className="border border-slate-700 rounded p-4 h-64 overflow-y-scroll bg-slate-700">
+        <div className="border border-slate-700 rounded p-4 h-64 overflow-y-auto bg-slate-700">
           {messages.map((msg, index) => (
             <MessageContent key={index} sender={msg.sender} text={msg.text} />
           ))}

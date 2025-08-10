@@ -4,6 +4,8 @@ import 'chart.js/auto'
 import React from 'react'
 import { Pie } from 'react-chartjs-2'
 
+import { useCountUp } from '@/hooks'
+
 export function BalanceSection() {
   const data = {
     labels: ['Income', 'Expenses'],
@@ -16,8 +18,8 @@ export function BalanceSection() {
     ],
   }
 
-  const totalIncome = 7000
-  const totalExpenses = 3000
+  const totalIncome = useCountUp(7000)
+  const totalExpenses = useCountUp(3000)
   const spendingPercentage = (totalExpenses / totalIncome) * 100
 
   return (

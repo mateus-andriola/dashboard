@@ -2,6 +2,8 @@
 import { addDays, endOfMonth, format, isSameDay, startOfMonth } from 'date-fns'
 import { useState } from 'react'
 
+import { useCountUp } from '@/hooks'
+
 type Event = {
   id: string
   date: Date
@@ -23,6 +25,10 @@ export function Calendar() {
   )
 
   const upcomingEvents = events.filter((event) => event.date >= today)
+
+  const eventsLength = useCountUp(upcomingEvents.length)
+
+  const showingEvents = upcomingEvents.slice(0, Math.floor(eventsLength))
 
   return (
     <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg transition-transform transform">
@@ -48,7 +54,7 @@ export function Calendar() {
           })}
         </div>
         <ul className="space-y-2">
-          {upcomingEvents.map((event) => (
+          {showingEvents.map((event) => (
             <li
               key={event.id}
               className="flex items-center justify-between bg-slate-700 p-4 rounded border border-slate-600"

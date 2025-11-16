@@ -53,7 +53,7 @@ export function ToDoList() {
             value={newTask}
             onChange={(e) => setNewTask(e.target.value)}
             placeholder="Add a new task..."
-            className="flex-1 border border-slate-600 bg-slate-700 text-white rounded px-4 py-2 mr-2"
+            className="w-full border border-slate-600 bg-slate-700 text-white rounded px-4 py-2 mr-2"
           />
           <select
             value={filter}
